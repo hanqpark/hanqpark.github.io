@@ -35,6 +35,20 @@ jobs:
         run: bundle exec jekyll build --strict_front_matter --trace
       - name: Check internal links and assets
         run: python3 scripts/check_site.py _site
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.55.0
+          python3 -m playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: python3 scripts/check_ui.py _site
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-screenshots
+          path: /tmp/blog-ui-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload verified site
         uses: actions/upload-artifact@v4
         with:

@@ -114,3 +114,6 @@ input, textarea, select { background: var(--blog-surface); color: var(--blog-tex
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+.greedy-nav .hidden-links a:hover { background: var(--blog-elevated); color: var(--blog-link); }
+:root[data-theme="light"] .author__urls-wrapper .btn { background: var(--blog-elevated); color: var(--blog-text); }
