@@ -10,6 +10,7 @@ if (unique.length) {
       const panel = document.createElement("figure");
       panel.className = "mermaid-diagram";
       try {
+        await mermaid.parse(code.textContent);
         const result = await mermaid.render("blog-diagram-" + i, code.textContent);
         panel.innerHTML = result.svg;
         wrapper.before(panel);

@@ -53,3 +53,5 @@ sequenceDiagram
   Exchange-->>Gateway: Execution report
   Gateway-->>Client: Order status
 ```
+
+CI tests a sequence diagram with the pinned npm distribution (CDN requests are intercepted locally), so production CDN availability is not part of the test.

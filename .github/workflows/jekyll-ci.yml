@@ -39,8 +39,13 @@ jobs:
         run: |
           python3 -m pip install playwright==1.55.0
           python3 -m playwright install --with-deps chromium
+      - name: Fetch pinned Mermaid test distribution
+        run: |
+          mkdir -p /tmp/blog-mermaid-test
+          npm pack mermaid@12.4.1 --pack-destination /tmp/blog-mermaid-test
+          tar -xzf /tmp/blog-mermaid-test/mermaid-12.4.1.tgz -C /tmp/blog-mermaid-test
       - name: Browser smoke tests
-        run: python3 scripts/check_ui.py _site
+        run: python3 scripts/check_ui.py _site /tmp/blog-mermaid-test/package/dist
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

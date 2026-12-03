@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import sys
+import mimetypes
 from playwright.sync_api import sync_playwright, expect
 
 class Handler(SimpleHTTPRequestHandler):
@@ -14,6 +15,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     root = Path(sys.argv[1]).resolve()
+    mermaid_dist = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
     screenshots = Path("/tmp/blog-ui-screenshots")
     screenshots.mkdir(parents=True, exist_ok=True)
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root))) as server:
@@ -89,6 +91,30 @@ def main():
                 page.evaluate("window.scrollTo(0, document.querySelector('.article-body').getBoundingClientRect().bottom + scrollY)")
                 expect(page.locator(".reading-progress")).to_have_attribute("aria-valuenow", "100")
                 page.screenshot(path=str(screenshots / "article-writing-tools.png"), animations="disabled")
+                # Render a real diagram with the pinned npm distribution, without live CDN traffic.
+                if mermaid_dist:
+                    prefix = "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/"
+                    def serve_mermaid(route):
+                        relative = urlsplit(route.request.url).path.split("/dist/", 1)[1]
+                        asset = (mermaid_dist / relative).resolve()
+                        if not asset.is_relative_to(mermaid_dist) or not asset.is_file():
+                            return route.abort()
+                        kind = "text/javascript" if asset.suffix in (".js", ".mjs") else mimetypes.guess_type(asset.name)[0] or "application/octet-stream"
+                        route.fulfill(path=str(asset), content_type=kind, headers={"access-control-allow-origin": "*"})
+                    context.route(prefix + "**", serve_mermaid)
+                    page.evaluate("""() => {
+                        const pre = document.createElement('pre');
+                        const code = document.createElement('code');
+                        code.className = 'language-mermaid';
+                        code.textContent = 'sequenceDiagram\\nClient->>Exchange: Order\\nExchange-->>Client: Ack';
+                        pre.append(code);
+                        document.querySelector('.article-body').prepend(pre);
+                    }""")
+                    page.evaluate("async () => { await import('/assets/js/mermaid-render.js'); }")
+                    expect(page.locator(".mermaid-diagram svg")).to_be_visible(timeout=20000)
+                    expect(page.locator(".article-body pre:has(code.language-mermaid)")).to_be_hidden()
+                    page.locator(".mermaid-diagram").scroll_into_view_if_needed()
+                    page.screenshot(path=str(screenshots / "mermaid-sequence.png"), animations="disabled")
                 context.close()
                 browser.close()
         finally:
