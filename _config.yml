@@ -164,6 +164,10 @@ exclude:
   - CHANGELOG
   - config
   - Gemfile
+  - Gemfile.lock
+  - minimal-mistakes-jekyll.gemspec
+  - scripts
+  - README.md
   - Gruntfile.js
   - gulpfile.js
   - LICENSE

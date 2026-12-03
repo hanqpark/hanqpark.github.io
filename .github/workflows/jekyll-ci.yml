@@ -1,0 +1,58 @@
+name: Jekyll CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jekyll-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler: '2.5.23'
+          bundler-cache: false
+      # Bootstrap the old Intel-Mac lockfile once; after committing the
+      # generated lockfile, all installs use frozen mode.
+      - name: Resolve portable lockfile
+        run: |
+          if grep -q '^    jekyll (4.3.2)' Gemfile.lock; then
+            bundle lock --update --add-platform x86_64-linux aarch64-linux arm64-darwin x86_64-darwin
+            cat Gemfile.lock
+          fi
+      - name: Install dependencies
+        run: |
+          bundle config set --local frozen true
+          bundle install --jobs 4 --retry 3
+      - name: Build Jekyll
+        run: bundle exec jekyll build --strict_front_matter --trace
+      - name: Check internal links and assets
+        run: python3 scripts/check_site.py _site
+      - name: Upload generated lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resolved-gemfile-lock
+          path: Gemfile.lock
+          retention-days: 7
+      - name: Upload verified site
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-site
+          path: _site/
+          retention-days: 7
