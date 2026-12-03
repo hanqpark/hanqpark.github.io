@@ -48,7 +48,7 @@ def main():
         parsed = Links()
         parsed.feed(page.read_text(encoding="utf-8"))
         pages[page.resolve()] = parsed
-    for required in ("/", "/categories/", "/tags/", "/feed.xml", "/sitemap.xml", "/assets/css/main.css", "/assets/js/main.min.js", "/categories/fep"):
+    for required in ("/", "/categories/", "/tags/", "/feed.xml", "/sitemap.xml", "/assets/css/main.css", "/assets/css/modern.css", "/assets/js/theme.js", "/assets/js/main.min.js", "/categories/fep"):
         if resolve(root, required) is None:
             errors.append(f"Missing required output: {required}")
     checked = 0
