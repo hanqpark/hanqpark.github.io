@@ -21,7 +21,7 @@ title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "인수은"
 description              : "개발자의 여의도 표류기 🏝️" 
-url                      : # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : "https://hanqpark.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "hanqpark/hanqpark.github.io" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
@@ -85,9 +85,9 @@ social:
 
 # Analytics
 analytics:
-  provider               : "google" # false (default), "google", "google-universal", "custom"
+  provider               : false # Configure a verified GA4 property if needed.
   google:
-    tracking_id          : "UA-169251732-1"
+    tracking_id          :
     anonymize_ip         : false # true, false (default)
 
 
@@ -155,6 +155,8 @@ exclude:
   - .bundle
   - .jekyll-assets-cache
   - .sass-cache
+  - .jekyll-cache
+  - .DS_Store
   - assets/js/plugins
   - assets/js/_main.js
   - assets/js/vendor
