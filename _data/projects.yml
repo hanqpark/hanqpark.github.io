@@ -1,0 +1,31 @@
+# Curated public repositories only. Verify visibility before adding a project.
+- name: Streamlit with KIS Open API
+  repo: Streamlit-with-KIS-API
+  category: Financial Applications
+  summary: "A Python and Streamlit project exploring investment strategy and portfolio visualization using the public KIS Open API."
+  stack: [Python, Streamlit, REST API]
+  featured: true
+- name: Brick Breaker Sandbox
+  repo: raylib-brickbreaker
+  category: Systems Engineering
+  summary: "A C++17 and raylib sandbox for experimenting with data-oriented design and low-latency techniques in a small game."
+  stack: [C++17, raylib, Data-Oriented Design]
+  featured: true
+- name: TCP Chat Server
+  repo: chat-server
+  category: Systems Engineering
+  summary: "A terminal-based chat server written in C to practice TCP/IP socket programming and client-server communication."
+  stack: [C, TCP/IP, Sockets]
+  featured: true
+- name: NeetCode Solutions
+  repo: neetcode-submissions
+  category: Study Notes
+  summary: "A collection of coding interview solutions synchronized from NeetCode, including C++ submissions."
+  stack: [C++, Algorithms, Data Structures]
+  featured: false
+- name: KISsCompany
+  repo: KISsCompany
+  category: Financial Applications
+  summary: "A Python Telegram bot for exploring Korean listed companies and related industries using public company information."
+  stack: [Python, Telegram Bot, pandas]
+  featured: false

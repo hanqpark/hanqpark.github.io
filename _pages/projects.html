@@ -1,0 +1,16 @@
+---
+layout: portfolio
+title: Projects
+lang: en
+description: "Selected public projects and engineering experiments, with links to their source repositories."
+permalink: /projects/
+---
+<section class="portfolio-section">
+  <div class="portfolio-grid">
+    {% for project in site.data.projects %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+  </div>
+  <p class="portfolio-note">These are public learning and personal projects, not claims of production deployment or investment performance.</p>
+  <p><a href="https://github.com/hanqpark?tab=repositories">View all public repositories on GitHub ↗</a></p>
+</section>

@@ -9,7 +9,7 @@ classes: wide
   Free for personal and commercial use under the MIT license
   https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
 -->
-<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
+<html lang="{{ page.lang | default: site.locale | slice: 0,2 | default: "en" }}" class="no-js">
   <head>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     {% include head.html %}

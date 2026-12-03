@@ -55,3 +55,9 @@ sequenceDiagram
 ```
 
 CI tests a sequence diagram with the pinned npm distribution (CDN requests are intercepted locally), so production CDN availability is not part of the test.
+
+## Portfolio and categories
+
+The About and Projects pages are English-language portfolio pages. Public project cards are maintained in `_data/projects.yml`; only intentionally public repositories should be listed. The featured flag controls homepage selection. No live GitHub API calls or credentials are required by visitors.
+
+Technical topic groups are maintained in `_data/topics.yml`. Add categories to the appropriate group as needed. Existing post front matter, post URLs, archive anchors and old category page URLs are kept intact; unmapped categories remain accessible. Empty topic groups are shown as planned coverage on the category overview without invented articles.

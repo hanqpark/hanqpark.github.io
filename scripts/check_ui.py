@@ -115,6 +115,28 @@ def main():
                     expect(page.locator(".article-body pre:has(code.language-mermaid)")).to_be_hidden()
                     page.locator(".mermaid-diagram").scroll_into_view_if_needed()
                     page.screenshot(path=str(screenshots / "mermaid-sequence.png"), animations="disabled")
+                # Verify the public portfolio and its mobile layouts.
+                page.goto(origin + "/", wait_until="domcontentloaded")
+                expect(page.locator(".featured-projects .portfolio-card")).to_have_count(3)
+                page.locator(".featured-projects .portfolio-section-heading a").click()
+                expect(page.locator(".portfolio-page h1")).to_have_text("Projects")
+                expect(page.locator(".portfolio-card")).to_have_count(5)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Mobile projects horizontal overflow"
+                page.screenshot(path=str(screenshots / "mobile-projects.png"), animations="disabled")
+                page.goto(origin + "/about/", wait_until="domcontentloaded")
+                expect(page.locator("html")).to_have_attribute("lang", "en")
+                expect(page.locator(".portfolio-page h1")).to_have_text("About")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Mobile about horizontal overflow"
+                page.set_viewport_size({"width": 1440, "height": 900})
+                page.screenshot(path=str(screenshots / "desktop-about.png"), animations="disabled")
+                page.goto(origin + "/categories/", wait_until="domcontentloaded")
+                expect(page.locator(".topic-group")).to_have_count(4)
+                expect(page.locator("#fep")).to_have_count(1)
+                expect(page.locator("#algorithm")).to_have_count(1)
+                expect(page.locator("#jpa")).to_have_count(1)
+                page.locator(".topic-group a[href='#fep']").click()
+                expect(page.locator("#fep")).to_be_visible()
+                page.screenshot(path=str(screenshots / "desktop-topics.png"), animations="disabled")
                 context.close()
                 browser.close()
         finally:
