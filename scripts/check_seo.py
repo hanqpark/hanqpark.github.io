@@ -74,6 +74,12 @@ def main():
         require(resolve(root, path) in sitemap_paths, f"Missing sitemap entry {path}")
     for path in ("/search/", "/404.html", "/search-index.json", "/robots.txt"):
         require(resolve(root, path) not in sitemap_paths, f"Excluded sitemap entry {path}")
+    for filename, prefix in (("google8a97825fdbe4bbc7.html", "google-site-verification: "), ("naver54f530989d6c2f164cea027aeb077ff4.html", "naver-site-verification: ")):
+        verification = root / filename
+        require(verification.is_file(), f"Missing existing verification file: {filename}")
+        if verification.is_file():
+            require(verification.read_text().strip() == prefix + filename, f"Verification content changed: {filename}")
+            require(verification.resolve() not in sitemap_paths, f"Verification file in sitemap: {filename}")
     robots = (root / "robots.txt").read_text()
     require("Sitemap: " + ORIGIN + "/sitemap.xml" in robots, "Missing robots sitemap directive")
     checked = 0
