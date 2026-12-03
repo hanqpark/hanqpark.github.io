@@ -1,4 +1,7 @@
 ---
+noindex: true
+sitemap: false
+analytics: false
 layout: default
 title: "게시글 검색"
 permalink: /search/

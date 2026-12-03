@@ -35,6 +35,8 @@ jobs:
         run: bundle exec jekyll build --strict_front_matter --trace
       - name: Check internal links and assets
         run: python3 scripts/check_site.py _site
+      - name: Validate SEO, sitemap and static asset budgets
+        run: python3 scripts/check_seo.py _site
       - name: Install browser test dependencies
         run: |
           python3 -m pip install playwright==1.55.0

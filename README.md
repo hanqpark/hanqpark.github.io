@@ -61,3 +61,13 @@ CI tests a sequence diagram with the pinned npm distribution (CDN requests are i
 The About and Projects pages are English-language portfolio pages. Public project cards are maintained in `_data/projects.yml`; only intentionally public repositories should be listed. The featured flag controls homepage selection. No live GitHub API calls or credentials are required by visitors.
 
 Technical topic groups are maintained in `_data/topics.yml`. Add categories to the appropriate group as needed. Existing post front matter, post URLs, archive anchors and old category page URLs are kept intact; unmapped categories remain accessible. Empty topic groups are shown as planned coverage on the category overview without invented articles.
+
+## SEO and analytics
+
+The build emits canonical URLs, Open Graph and Twitter metadata, JSON-LD (TechArticle, ProfilePage, CollectionPage and WebSite), sitemap.xml and robots.txt. Search and 404 pages are noindex and excluded from the sitemap. Existing article permalinks must not change.
+
+Run `python3 scripts/check_seo.py _site` after a production build. This validates metadata, JSON-LD, sitemap targets, feed/article coverage, disabled tracking and static asset budgets. Budgets are size checks, not Lighthouse or real-user performance scores.
+
+Analytics is **off by default**. For optional Cloudflare Web Analytics, register the hostname `hanqpark.github.io` in your own account and copy the public site token from the provided JS snippet. In `_config.yml` set `analytics.provider: cloudflare` and `analytics.cloudflare.token` to that token. Do not commit an API credential or account secret. The script is included only in production and only when the token is nonempty. Search and error pages opt out. Review privacy requirements before enabling it. See https://developers.cloudflare.com/web-analytics/get-started/.
+
+After publishing, verify the production canonical URLs and sitemap, then submit the sitemap in your own Google Search Console (or other webmaster tools). Ownership verification values are intentionally blank until supplied. This does not guarantee indexing or ranking.
