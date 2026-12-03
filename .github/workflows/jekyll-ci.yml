@@ -1,0 +1,64 @@
+name: Jekyll CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jekyll-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler: '2.5.23'
+          bundler-cache: false
+      - name: Install dependencies
+        run: |
+          bundle config set --local frozen true
+          bundle install --jobs 4 --retry 3
+      - name: Build Jekyll
+        run: bundle exec jekyll build --strict_front_matter --trace
+      - name: Check internal links and assets
+        run: python3 scripts/check_site.py _site
+      - name: Validate SEO, sitemap and static asset budgets
+        run: python3 scripts/check_seo.py _site
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.55.0
+          python3 -m playwright install --with-deps chromium
+      - name: Fetch pinned Mermaid test distribution
+        run: |
+          mkdir -p /tmp/blog-mermaid-test
+          npm pack mermaid@12.4.1 --pack-destination /tmp/blog-mermaid-test
+          tar -xzf /tmp/blog-mermaid-test/mermaid-12.4.1.tgz -C /tmp/blog-mermaid-test
+      - name: Browser smoke tests
+        run: python3 scripts/check_ui.py _site /tmp/blog-mermaid-test/package/dist
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-screenshots
+          path: /tmp/blog-ui-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload verified site
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-site
+          path: _site/
+          retention-days: 7

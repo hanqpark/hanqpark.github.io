@@ -3,9 +3,36 @@ layout: archive
 classes: wide
 ---
 
+{% if paginator.page == 1 or paginator == nil %}
+<section class="engineering-intro" aria-labelledby="home-title">
+  <p class="engineering-eyebrow">ENGINEERING NOTES</p>
+  <h1 id="home-title">{{ site.title | escape }}</h1>
+  <p class="engineering-lead">Trading Systems &amp; Engineering</p>
+  <p class="engineering-description">거래소 연결, 실시간 시세 처리, 시스템 프로그래밍과 금융 기술에 관한 기록.</p>
+  <div class="engineering-topics"><span>Exchange Connectivity</span><span>Market Data</span><span>C / C++</span></div>
+  <div class="engineering-links">
+    <a href="{{ '/about/' | relative_url }}">About <span aria-hidden="true">→</span></a>
+    <a href="{{ '/projects/' | relative_url }}">Projects <span aria-hidden="true">→</span></a>
+    <a href="{{ '/categories/' | relative_url }}">기술 아카이브 <span aria-hidden="true">→</span></a>
+    <a href="https://github.com/hanqpark">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="featured-projects" aria-labelledby="featured-title">
+  <div class="portfolio-section-heading">
+    <h2 id="featured-title">Selected Projects</h2>
+    <a href="{{ '/projects/' | relative_url }}">All projects →</a>
+  </div>
+  <div class="portfolio-grid">
+    {% assign featured_projects = site.data.projects | where: "featured", true %}
+    {% for project in featured_projects %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {{ content }}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
+<h2 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h2>
 
 {% if paginator %}
   {% assign posts = paginator.posts %}

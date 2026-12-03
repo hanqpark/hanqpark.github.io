@@ -1,0 +1,12 @@
+- title: Trading Systems
+  description: "Exchange connectivity, market data, order flow and trading protocols."
+  categories: [FEP, FIX, SBE, Exchange Connectivity, Market Data, OMS, Risk]
+- title: Systems Engineering
+  description: "C/C++, Linux, networking, concurrency and performance engineering."
+  categories: [C, C++, Linux, Networking, Concurrency, Performance, Systems Engineering]
+- title: Quantitative Research
+  description: "Strategy research, simulation, backtesting and financial modelling."
+  categories: [Quantitative Research, Strategy, Backtesting, Finance]
+- title: Study Notes
+  description: "Algorithms, data structures, Java and backend development notes."
+  categories: [Algorithm, JPA, Spring Boot, Backend]

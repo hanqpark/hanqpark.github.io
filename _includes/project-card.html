@@ -1,0 +1,9 @@
+{% assign project = include.project %}
+<article class="portfolio-card">
+  <p class="portfolio-kicker">{{ project.category | escape }}</p>
+  <h3><a href="https://github.com/hanqpark/{{ project.repo | escape }}">{{ project.name | escape }} <span aria-hidden="true">↗</span></a></h3>
+  <p class="portfolio-summary">{{ project.summary | escape }}</p>
+  <ul class="portfolio-tags" aria-label="Technologies">
+    {% for tag in project.stack %}<li>{{ tag | escape }}</li>{% endfor %}
+  </ul>
+</article>

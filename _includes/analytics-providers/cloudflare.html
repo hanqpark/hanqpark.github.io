@@ -1,0 +1,2 @@
+{% capture beacon %}{"token":{{ site.analytics.cloudflare.token | jsonify }}}{% endcapture %}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{ beacon | strip | escape }}"></script>

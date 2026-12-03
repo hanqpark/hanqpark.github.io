@@ -1,1 +1,16 @@
-_site
+# Jekyll build output and caches
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+/.asset-cache/
+/.jekyll-assets-cache/
+
+# Local dependencies
+/.bundle/
+/vendor/bundle/
+/node_modules/
+
+# OS and editor files
+.DS_Store
+*.swp

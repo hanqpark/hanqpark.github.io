@@ -35,6 +35,7 @@ classes: wide
           {% elsif page.last_modified_at %}
             <p class="page__meta"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ "Updated:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
           {% endif %}
+          {% if page.read_time and page.collection == "posts" %}<p class="page__meta article-read-time">예상 읽기 시간 · {% include read-time.html %}</p>{% endif %}
           {% if site.category_archive.type and page.categories[0] and site.tag_archive.type and page.tags[0] %}
             {% include category-list.html %}{% include tag-list.html %}
           {% elsif site.category_archive.type and page.categories[0] %}
@@ -54,25 +55,16 @@ classes: wide
             </nav>
           </aside>
         {% endif %}
-        {{ content }}
+        <div class="article-body" id="article-body">
+          {{ content }}
+        </div>
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
         
         <p></p>
-        <h4 class="page__meta-title"><span style="font-family:'Coming Soon'; color:#fcd14f;">{{ page.categories[0] }}</span> <span style="font-family:'Cafe24Oneprettynight';">카테고리 내 다른 글 보러가기</span></h4>
+        <h4 class="page__meta-title"><span class="article-category">{{ page.categories[0] }}</span> <span>카테고리 내 다른 글 보러가기</span></h4>
         {% include post_pagination.html %}
         <p></p>
 
-        <!-- archive 중간 광고 -->
-        <ins class="adsbygoogle"
-             style="display:block"
-            data-ad-client="ca-pub-6111782407607310"
-            data-ad-slot="5458515780"
-            data-ad-format="auto"
-            data-full-width-responsive="true"></ins>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
       </section>
       <footer class="page__meta">
         {% if site.data.ui-text[site.locale].meta_label %}
@@ -91,7 +83,7 @@ classes: wide
   {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
   {% if page.id and page.related and site.related_posts.size > 0 %}
     <div class="page__related"> <!--site.data.ui-text[site.locale].related_label-->
-      <h4 class="page__related-title">{{ "최근 글 10 개 :)" }}</h4>
+      <h4 class="page__related-title">{{ "최근 글" }}</h4>
         {% for post in site.related_posts limit:10 %}
           {% include archive-single3.html %}
         {% endfor %}

@@ -1,0 +1,26 @@
+<section class="topic-overview" aria-labelledby="topic-overview-title">
+  <h2 id="topic-overview-title">Technical topics</h2>
+  <div class="portfolio-grid">
+  {% for group in site.data.topics %}
+    {% assign total = 0 %}
+    {% for category in group.categories %}
+      {% assign count = site.categories[category] | size %}
+      {% assign total = total | plus: count %}
+    {% endfor %}
+    <article class="topic-group">
+      <h3>{{ group.title | escape }}</h3>
+      <p>{{ group.description | escape }}</p>
+      {% if total > 0 %}
+        <ul class="topic-links">
+        {% for category in group.categories %}
+          {% assign count = site.categories[category] | size %}
+          {% if count > 0 %}<li><a href="#{{ category | slugify }}">{{ category | escape }} <span>{{ count }}</span></a></li>{% endif %}
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p class="portfolio-empty">No articles yet.</p>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
