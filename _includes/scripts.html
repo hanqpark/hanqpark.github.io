@@ -28,6 +28,12 @@
   {% endfor %}
 {% endif %}
 
+{% if page.layout == "single" %}
+<script defer src="{{ '/assets/js/article-tools.js' | relative_url }}"></script>
+{% endif %}
+{% if page.mermaid or content contains 'language-mermaid' %}
+<script type="module" src="{{ '/assets/js/mermaid-render.js' | relative_url }}"></script>
+{% endif %}
 {% if page.mathjax %}
 <script id="MathJax-script" defer
         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">

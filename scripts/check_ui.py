@@ -55,6 +55,40 @@ def main():
                 expect(page.locator("html")).to_have_attribute("data-theme", "dark")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Mobile article horizontal overflow"
                 page.screenshot(path=str(screenshots / "mobile-article.png"), animations="disabled")
+                # Search in both languages, including body-only terms and empty/no-result states.
+                page.goto(origin + "/search/", wait_until="domcontentloaded")
+                field = page.locator("#blog-search")
+                expect(field).to_be_visible()
+                field.fill("Longest Consecutive")
+                expect(page.locator("#search-results a").first).to_contain_text("Longest Consecutive")
+                field.fill("전문 통신")
+                expect(page.locator("#search-results a").first).to_contain_text("전문 통신")
+                field.fill("객체지향적인")
+                expect(page.locator("#search-results a").first).to_contain_text("연관관계")
+                field.fill("unlikely-query-xyz123")
+                expect(page.locator("#search-status")).to_contain_text("검색 결과가 없습니다")
+                field.fill("")
+                expect(page.locator("#search-results a")).to_have_count(0)
+                field.fill("Longest Consecutive")
+                page.locator("#search-results a").first.click()
+                expect(page.locator(".page__title")).to_contain_text("Longest Consecutive")
+                expect(page.locator(".code-language").first).to_have_text("C++")
+                context.grant_permissions(["clipboard-read", "clipboard-write"], origin=origin)
+                copy = page.locator(".code-copy").first
+                expected_code = page.locator(".article-body pre code").first.text_content()
+                copy.click()
+                expect(copy).to_have_text("복사 완료")
+                assert page.evaluate("navigator.clipboard.readText()") == expected_code
+                fold = page.locator(".code-fold").first
+                if fold.count():
+                    fold.click()
+                    expect(fold).to_have_attribute("aria-expanded", "false")
+                    fold.click()
+                    expect(fold).to_have_attribute("aria-expanded", "true")
+                expect(page.locator(".reading-progress")).to_have_count(1)
+                page.evaluate("window.scrollTo(0, document.querySelector('.article-body').getBoundingClientRect().bottom + scrollY)")
+                expect(page.locator(".reading-progress")).to_have_attribute("aria-valuenow", "100")
+                page.screenshot(path=str(screenshots / "article-writing-tools.png"), animations="disabled")
                 context.close()
                 browser.close()
         finally:

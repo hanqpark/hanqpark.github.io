@@ -287,5 +287,5 @@ defaults:
       comments: true
       share: true
       related: true
-      mathjax: true
+      mathjax: false
       sidebar_main: true

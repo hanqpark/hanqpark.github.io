@@ -32,3 +32,24 @@ bundle lock --update --add-platform x86_64-linux aarch64-linux arm64-darwin x86_
 The site follows the system theme by default. The header control cycles system → light → dark → system and remembers the preference. UI styles live in `assets/css/modern.css` and theme behavior in `assets/js/theme.js`.
 
 CI also runs a Chromium smoke test for theme persistence, mobile layout, and article navigation, with screenshots saved as an Actions artifact.
+
+## Technical writing
+
+- Search uses a build-generated JSON index of published posts, with Unicode-normalized substring matching across title, tags, categories and body. Set `search: false` in a post to exclude it from the index.
+- Fenced code blocks automatically receive language labels, copy buttons, and a collapse control for long snippets.
+- The article progress indicator measures the article body (not comments or related posts). The existing TOC is highlighted while reading.
+- For mathematical notation, add `mathjax: true` to the front matter. MathJax is off by default.
+- For Mermaid, use a fenced `mermaid` block and optionally add `mermaid: true` to front matter. The pinned Mermaid module is loaded only on relevant pages, uses strict security mode, and keeps the source visible if rendering fails. Diagram rendering requires access to jsDelivr.
+
+Example:
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Gateway
+  participant Exchange
+  Client->>Gateway: New order
+  Gateway->>Exchange: Order request
+  Exchange-->>Gateway: Execution report
+  Gateway-->>Client: Order status
+```
