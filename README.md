@@ -21,7 +21,7 @@ python3 scripts/check_site.py _site
 
 The CI workflow builds pull requests and main, checks generated local page/asset paths, and uploads the output. External URLs and fragment anchors are not checked. Deployment remains managed by the existing GitHub Pages settings; CI does not publish the site.
 
-For the initial migration of the legacy Intel Mac lockfile, CI resolves the supported platform set. Commit the resulting lockfile before merging, then use frozen installs. To refresh intentionally:
+The committed lockfile supports Linux x86_64/ARM64 and macOS Intel/Apple Silicon. CI uses frozen installs. To refresh dependencies intentionally:
 
 ```sh
 bundle lock --update --add-platform x86_64-linux aarch64-linux arm64-darwin x86_64-darwin
